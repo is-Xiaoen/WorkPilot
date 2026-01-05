@@ -1,0 +1,67 @@
+# AIWorkHelper API 本地开发环境配置文件
+# 此配置用于本地开发和测试环境
+
+# 应用程序基本配置
+Name: api                    # 应用程序名称
+Addr: 0.0.0.0:8888          # API 服务监听地址和端口，0.0.0.0 表示监听所有网络接口
+Host: "http://127.0.0.1:8888"
+
+Ws:
+  Addr: 0.0.0.0:9000       # websocket server监听地址
+
+# MongoDB 数据库配置
+Mongo:
+  User: ""                   # MongoDB 用户名，空字符串表示无认证
+  Password: ""               # MongoDB 密码，空字符串表示无认证
+  Hosts: ["127.0.0.1"]      # MongoDB 主机列表，支持多个主机用于集群部署
+  Port: 27017                # MongoDB 端口号，默认 27017
+  Database: "aiworkhelper"   # 使用的数据库名称
+
+# JWT Token 配置
+Jwt:
+  Secret: "Xiaoen" # JWT 秘钥签名， 用于Token的签名和验证
+  Expire: 8640000  # Token 过期时间（秒） ， 100天
+
+# Tlog 分布式链路追踪日志配置，用于统一一次请求的所有日志，通过 trace ID 关联
+Tlog:
+  Mode: 1                        # 日志模式：0=关闭 1=全部日志 2=Info及以上 3=Warn及以上 4=仅Error
+  Label: "aiworkhelper"          # 日志标签，用于标识日志来源
+
+# LLM 大语言模型配置（阿里云 DashScope）
+LLM:
+  Url: "https://dashscope.aliyuncs.com/compatible-mode/v1"  # OpenAI 兼容 API 地址
+  ApiKey: ""             # API 密钥
+  Model: "qwen-plus"                                        # 主要对话模型（Multi-Agent 使用）
+  EmbeddingModel: "text-embedding-v3"                       # 嵌入模型（向量检索使用）
+
+# Meilisearch 全文检索配置（BM25 + 向量混合检索）
+Meilisearch:
+  Host: "http://127.0.0.1:7700"                             # Meilisearch 服务地址
+  ApiKey: "YourMasterKey123"                                # API 密钥（与 Docker MEILI_MASTER_KEY 一致）
+  Index: "knowledge"                                        # 知识库索引名称
+
+# GraphRAG Python 微服务配置（知识图谱检索）
+GraphRAG:
+  Endpoint: "http://127.0.0.1:8001"                         # GraphRAG 服务地址
+  Timeout: 300                                              # 超时时间（秒），大文档可能需要几分钟
+
+# 知识库分块配置
+Chunker:
+  MaxSize: 1200                                             # 单个分块最大字符数
+  Overlap: 200                                              # 分块之间重叠字符数
+
+# Agentic RAG 配置
+AgenticRAG:
+  Enabled: true                                             # 是否启用 Agentic RAG
+  MaxIterations: 3                                          # 最大迭代次数
+  QualityThreshold: 0.2                                     # 质量阈值（RRF 分数较低，0.2 是合理值）
+  EnableRerank: false                                       # 是否启用重排序（需要 Cohere）
+
+# Cohere Reranker 配置（可选，用于结果重排序）
+Cohere:
+  ApiKey: ""                                                # Cohere API 密钥
+  Model: "rerank-multilingual-v3.0"                         # 重排序模型
+
+# 用户管理配置
+User:
+  DefaultPassword: "123456"                           # 新用户默认密码（生产环境应修改为强密码）

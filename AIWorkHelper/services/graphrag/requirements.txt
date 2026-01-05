@@ -1,0 +1,37 @@
+# GraphRAG Service Dependencies
+# Python 3.10+ required
+
+# ============ 核心依赖 ============
+
+# Web Framework
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# LightRAG - 知识图谱增强检索（香港大学官方版本）
+# 官方仓库: https://github.com/HKUDS/LightRAG
+# 最新版本支持 Reranker、大规模数据处理等特性
+lightrag-hku>=1.4.0
+
+# LLM 调用
+openai>=1.10.0
+
+# 异步支持
+aiohttp>=3.9.0
+httpx>=0.26.0
+
+# 数据处理
+networkx>=3.2.0
+numpy>=1.26.0
+
+# 环境变量
+python-dotenv>=1.0.0
+
+# ============ 可选依赖 ============
+
+# Neo4j 支持（大规模生产环境推荐）
+# pip install neo4j>=5.15.0
+
+# API 增强功能
+# pip install lightrag-hku[api]

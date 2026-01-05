@@ -1,0 +1,7 @@
+{
+  "query": "张三负责什么工作？他使用哪些技术？",
+  "mode": "hybrid",
+  "top_k": 5,
+  "include_entities": true,
+  "include_relations": true
+}
