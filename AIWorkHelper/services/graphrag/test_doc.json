@@ -1,0 +1,4 @@
+{
+  "content": "AIWorkHelper是一个企业智能办公助手项目，由张三负责开发。该项目使用Go语言和Eino框架构建，集成了GraphRAG技术实现知识图谱增强检索。李四是项目经理，负责协调研发部门和产品部门的工作。项目使用MongoDB存储数据，Redis存储向量索引。王五负责前端开发，使用Vue.js和TypeScript。项目计划在2026年Q1完成第一阶段上线。",
+  "doc_id": "test_doc_1"
+}

@@ -1,0 +1,7 @@
+{
+  "query": "李四需要协调哪些部门？这些部门分别有哪些人员？",
+  "mode": "hybrid",
+  "top_k": 10,
+  "include_entities": true,
+  "include_relations": true
+}
